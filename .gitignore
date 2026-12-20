@@ -1,0 +1,8 @@
+/target/
+/db/
+/out/
+/.idea/
+*.class
+*.iml
+*.jar
+.DS_Store

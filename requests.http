@@ -1,0 +1,54 @@
+###
+POST http://localhost:8093/api/visa-applications/admin/login
+Content-Type: application/json
+X-Visa-Action: 1
+
+{"username":"admin","password":"VisaPortal-2026!"}
+
+###
+GET http://localhost:8093/api/countries
+
+###
+GET http://localhost:8093/api/countries/search?capital=Tokyo
+
+###
+POST http://localhost:8093/api/countries
+X-Visa-Action: 1
+Content-Type: application/json
+
+{"id":"TEST","name":"Testland","capital":"Test City","continent":"Asia"}
+
+###
+PUT http://localhost:8093/api/countries/TEST
+X-Visa-Action: 1
+Content-Type: application/json
+
+{"id":"TEST","name":"Testland","capital":"New City","continent":"Asia"}
+
+###
+DELETE http://localhost:8093/api/countries/TEST
+X-Visa-Action: 1
+
+###
+GET http://localhost:8093/api/countries/C001/visas
+
+###
+GET http://localhost:8093/api/countries/statistics
+
+###
+POST http://localhost:8093/api/countries/C001/visas
+X-Visa-Action: 1
+Content-Type: application/json
+
+{"visaType":"Research Visa","validityDays":30,"feeUsd":20}
+
+###
+PUT http://localhost:8093/api/countries/C001/visas?type=Research%20Visa
+X-Visa-Action: 1
+Content-Type: application/json
+
+{"visaType":"Research Visa","validityDays":60,"feeUsd":35}
+
+###
+DELETE http://localhost:8093/api/countries/C001/visas?type=Research%20Visa
+X-Visa-Action: 1

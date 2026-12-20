@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <script>
+   if (location.protocol === 'file:') location.replace('http://127.0.0.1:8093/admin.html');
+  </script>
+  <meta content="no-referrer" name="referrer"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Visa Portal — администратор
+  </title>
+  <link href="/admin.css" rel="stylesheet"/>
+  <script defer="" src="/portal.js">
+  </script>
+  <script defer="" src="/admin.js">
+  </script>
+ </head>
+ <body data-page="admin">
+  <header>
+   <nav class="nav">
+    <a class="brand" href="/admin"><img src="/logo.svg" alt=""> Visa Portal</a>
+    <a class="navlink" href="/">Сайт заявителя ↗</a>
+   </nav>
+  </header>
+  <main class="container">
+   <section class="login" id="login-panel">
+    <div class="cover">
+     <span>ВИЗОВЫЙ ЦЕНТР</span>
+     <h1>Управление<br>заявками</h1>
+    </div>
+    <div class="access">
+     <img src="/logo.svg" alt="" width="42">
+     <h2>Вход администратора</h2>
+    <form id="login-form" method="post" action="/api/visa-applications/admin/login">
+     <label for="username">Логин</label>
+     <input autocomplete="username" id="username" name="username" required="" type="text"/>
+     <label for="password">
+      Пароль
+     </label>
+     <input autocomplete="current-password" id="password" name="password" required="" type="password"/>
+     <button type="submit">
+      Войти
+     </button>
+    </form>
+    <p class="message" id="login-message" role="status">
+    </p>
+    </div>
+   </section>
+   <section hidden="" id="dashboard">
+    <div class="toolbar top">
+     <h1>Обзор заявок</h1>
+     <div class="actions">
+      <a class="primary-link" href="/ui/countries">Страны и визы</a>
+      <button class="secondary" id="refresh">Обновить</button>
+      <button class="secondary" id="logout">Выйти</button>
+     </div>
+    </div>
+    <div class="metrics">
+     <div>
+      <small>
+       Всего заявок
+      </small>
+      <strong id="total">
+       0
+      </strong>
+     </div>
+     <div>
+      <small>
+       На рассмотрении
+      </small>
+      <strong id="pending-count">
+       0
+      </strong>
+     </div>
+     <div>
+      <small>
+       Одобрено
+      </small>
+      <strong id="approved-count">
+       0
+      </strong>
+     </div>
+     <div>
+      <small>
+       Отклонено
+      </small>
+      <strong id="rejected-count">
+       0
+      </strong>
+     </div>
+    </div>
+    <section class="panel">
+     <h2>Заявки на визу</h2>
+     <div class="pair"><div><label for="by-country">Статистика и заявки по стране</label>
+     <select id="by-country"><option value="">Все страны</option></select>
+     </div><div><label for="filter">
+      Фильтр по статусу
+     </label>
+     <select id="filter">
+      <option value="ALL">
+       Все заявки
+      </option>
+      <option value="PENDING">
+       На рассмотрении
+      </option>
+      <option value="APPROVED">
+       Одобрено
+      </option>
+      <option value="REJECTED">
+       Отклонено
+      </option>
+     </select>
+     </div></div>
+     <p class="message" id="admin-message" role="status">
+     </p>
+     <div class="table-scroll">
+      <table>
+       <thead>
+        <tr>
+         <th>
+          Заявитель / номер
+         </th>
+         <th>
+          Страна / виза
+         </th>
+         <th>
+          Цель / документы
+         </th>
+         <th>
+          Статус
+         </th>
+         <th>
+          Решение
+         </th>
+        </tr>
+       </thead>
+       <tbody id="rows">
+       </tbody>
+      </table>
+     </div>
+    </section>
+   </section>
+   <dialog id="doc-dialog">
+    <div class="toolbar">
+     <h2>
+      Документы заявки
+     </h2>
+     <button class="secondary" id="doc-close">
+      Закрыть
+     </button>
+    </div>
+    <dl id="doc-fields">
+    </dl>
+    <img alt="Документ" class="doc-preview" src="/document.png"/>
+    <div hidden="" id="admin-photo">
+     <h3>
+      Фотография заявителя
+     </h3>
+     <img alt="Фото заявителя" class="photo-preview" src="/photo.png"/>
+    </div>
+    <p class="muted">
+     Проверьте данные перед принятием решения.
+    </p>
+   </dialog>
+  </main>
+ </body>
+</html>
