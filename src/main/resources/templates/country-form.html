@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1" name="viewport"/>
+  <title>
+   Visa Portal — форма страны
+  </title>
+  <link href="/style.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <nav class="nav">
+    <a class="brand" href="/">
+     Visa Portal
+    </a>
+    <a class="navlink" href="/ui/countries">
+     ← Список стран
+    </a>
+   </nav>
+  </header>
+  <main class="container">
+   <section class="panel">
+    <h1 th:text="${editing ? 'Изменить страну' : 'Добавить страну'}">
+     Страна
+    </h1>
+    <p class="message error" th:if="${error != null}" th:text="${error}">
+    </p>
+    <form method="post" th:action="@{/ui/countries/save}" th:object="${country}">
+     <input name="editing" th:value="${editing}" type="hidden"/>
+     <input name="token" th:value="${token}" type="hidden"/>
+     <div class="pair">
+      <div>
+       <label for="id">
+        ID
+       </label>
+       <input maxlength="100" pattern="[A-Za-z0-9_\-]+" required="" th:field="*{id}" th:readonly="${editing}" type="text"/>
+      </div>
+      <div>
+       <label for="name">
+        Название
+       </label>
+       <input maxlength="255" required="" th:field="*{name}" type="text"/>
+      </div>
+      <div>
+       <label for="capital">
+        Столица
+       </label>
+       <input maxlength="255" required="" th:field="*{capital}" type="text"/>
+      </div>
+      <div>
+       <label for="continent">
+        Континент
+       </label>
+       <input maxlength="255" required="" th:field="*{continent}" type="text"/>
+      </div>
+     </div>
+     <button type="submit">
+      Сохранить
+     </button>
+    </form>
+   </section>
+  </main>
+  <footer>
+   Lecture 11 · Thymeleaf
+  </footer>
+ </body>
+</html>

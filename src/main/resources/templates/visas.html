@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visa Portal — визы</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <nav class="nav">
+    <a class="brand" href="/">Visa Portal</a>
+    <a class="navlink" href="/ui/countries">← Список стран</a>
+  </nav>
+</header>
+<main class="container">
+  <section class="panel">
+    <h2 th:text="${'Визы — ' + country.name}"></h2>
+    <p class="muted">Новые условия применяются только к будущим заявкам.</p>
+    <p class="message error" th:if="${error}" th:text="${error}"></p>
+    <datalist id="types">
+      <option th:each="type : ${types}" th:value="${type}"></option>
+    </datalist>
+    <div class="visa-line" th:each="v : ${offers}">
+      <form class="visa-edit" method="post" th:action="@{/ui/countries/{id}/visas/save(id=${country.id})}">
+        <input type="hidden" name="token" th:value="${token}">
+        <input type="hidden" name="oldType" th:value="${v.visaType}">
+        <label>Тип визы<input name="visaType" th:value="${v.visaType}" maxlength="255" required></label>
+        <label>Срок, дней<input name="validityDays" type="number" th:value="${v.validityDays}" min="1" required></label>
+        <label>Сбор, USD<input name="feeUsd" type="number" th:value="${v.feeUsd}" min="0" step="any" required></label>
+        <button>Сохранить</button>
+      </form>
+      <form method="post" th:action="@{/ui/countries/{id}/visas/delete(id=${country.id})}"
+            onsubmit="return confirm('Удалить эту визу?')">
+        <input type="hidden" name="token" th:value="${token}">
+        <input type="hidden" name="type" th:value="${v.visaType}">
+        <button class="reject">Удалить</button>
+      </form>
+    </div>
+    <h3>Новая виза</h3>
+    <form class="visa-edit" id="new-visa" method="post" th:action="@{/ui/countries/{id}/visas/save(id=${country.id})}">
+      <input type="hidden" name="token" th:value="${token}">
+      <label>Тип визы<input name="visaType" list="types" maxlength="255" required></label>
+      <label>Срок, дней<input name="validityDays" type="number" min="1" required></label>
+      <label>Сбор, USD<input name="feeUsd" type="number" min="0" step="any" required></label>
+      <button>Добавить</button>
+    </form>
+  </section>
+</main>
+</body>
+</html>
