@@ -1,0 +1,13 @@
+services:
+  visa-portal:
+    build: .
+    ports:
+      - "127.0.0.1:8999:8999"
+    environment:
+      - VISA_ADMIN_USERNAME
+      - VISA_ADMIN_PASSWORD
+    volumes:
+      - visa-data:/app/db
+
+volumes:
+  visa-data:
