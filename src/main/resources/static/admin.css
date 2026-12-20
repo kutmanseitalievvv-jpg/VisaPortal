@@ -1,0 +1,78 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; font: 15px/1.45 system-ui, sans-serif; color: #142c4e; background: #f2f6fb }
+header { background: #fff; border-bottom: 1px solid #dce5f0 }
+.nav, main { width: min(1210px, 92%); margin: auto }
+.nav, .brand, .toolbar, .actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap }
+.nav { height: 74px }
+a { text-decoration: none; color: #175cb4; font-weight: 600 }
+.brand { color: #102744; font-size: 22px; font-weight: 750; letter-spacing: -.6px; gap: 8px }
+.brand img { width: 33px }
+h1, h2 { line-height: 1.14; margin: 0; letter-spacing: -.04em }
+h1 { font-size: 34px }
+h2 { font-size: 23px }
+.login, .panel, .metrics>div, dialog { background: white; border: 1px solid #dce6f2; border-radius: 19px; box-shadow: 0 8px 32px #173c7110 }
+.login { margin: clamp(36px, 10vh, 120px) auto; max-width: 960px; display: grid; grid-template-columns: 1.05fr 1fr; overflow: hidden }
+.cover { padding: 48px 38px; background: linear-gradient(135deg,#00122ea6,transparent 72%),url('/earth.png') 59% center/cover; color: white }
+.cover span { font-size: 12px; font-weight: 650; letter-spacing: 2.3px; color: #a9dfff }
+.cover h1 { margin-top: 18px; font-size: clamp(36px,4vw,52px); line-height: 1.04 }
+.access { padding: 52px 11% }
+.access h2 { margin: 18px 0 30px; font-size: 26px }
+input, select, button, .primary-link { font: inherit; border-radius: 10px; padding: 11px 15px }
+input, select { width: 100%; background: #f9fbfe; border: 1px solid #cfdaea; color: inherit }
+label { font-size: 14px; font-weight: 600; display: block; margin: 16px 0 6px }
+button, .primary-link { background: #1664d9; color: white; font-weight: 600; cursor: pointer; border: none; display: inline-block; text-align: center }
+button:hover, .primary-link:hover { filter: brightness(.93) }
+button:disabled { opacity: .6 }
+:focus-visible { outline: 3px solid #75bfff; outline-offset: 2px }
+.login button { margin-top: 25px; width: 100% }
+.secondary { background: #fff; border: 1px solid #d3dfeb; color: #254264 }
+.top { margin: 36px 0 24px }
+.metrics { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 24px }
+.metrics>div { padding: 21px 24px; color: #2464e6 }
+.metrics>div:nth-child(2) { color: #d58906 }
+.metrics>div:nth-child(3) { color: #09966b }
+.metrics>div:last-child { color: #d84562 }
+.metrics small { font-size: 14px; color: #4a6384 }
+.metrics strong { display: flex; align-items: center; justify-content: space-between; margin-top: 7px; font-size: 32px }
+.metrics strong:after { content: ''; width: 11px; height: 11px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 7px color-mix(in srgb,currentColor 12%,white) }
+.panel, dialog { padding: 26px; margin-bottom: 40px }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px }
+.table-scroll { overflow: auto; margin-top: 20px }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px }
+th { color: #546b89; font-size: 13px; background: #f2f6fb }
+th, td { padding: 16px 10px; border-bottom: 1px solid #e1e9f3 }
+td { overflow-wrap: anywhere; min-width: 130px; max-width: 260px }
+td small, .muted { display: block; color: #566e8e; margin-top: 6px }
+td button { font-size: 13px; padding: 8px 10px; margin: 3px }
+.document-button { display: block; margin: 6px 0 0; border: 0; color: #1664d9; padding: 0 }
+.status { font-size: 12px; display: inline-block; border-radius: 22px; padding: 6px 11px; white-space: nowrap; font-weight: 600 }
+.PENDING { background: #fff2d4; color: #885400 }
+.APPROVED, .approve { background: #d9f8ee; color: #046649 }
+.REJECTED, .reject { background: #ffe6eb; color: #ac263f }
+.message { color: #087356 }
+.message:empty { display: none }
+.error { color: #b81e3c }
+dialog { width: min(540px,94%); margin: auto; color: inherit }
+dialog::backdrop { background: #071932aa }
+dialog img { max-width: 100%; max-height: 170px }
+dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px }
+dd { margin: 0; font-weight: 600; overflow-wrap: anywhere }
+@media(max-width:800px) {
+ .login,.pair { grid-template-columns: 1fr; gap: 0 }
+ .cover { padding: 30px; background-position: center 52% }
+ .cover h1 { font-size: 32px }
+ .access { padding: 30px }
+ .access img { display: none }
+ .access h2 { margin-top: 0; font-size: 22px }
+ .metrics { grid-template-columns: 1fr 1fr; gap: 9px }
+ .metrics>div,.panel { padding: 14px }
+ .metrics small,.navlink,.actions>* { font-size: 12px }
+ .actions { gap: 6px }
+ .actions>* { padding: 9px }
+ .brand { font-size: 18px }
+ table,tbody,tr,td { display: block }
+ thead { display: none }
+ tr { padding: 12px 0; border-top: 1px solid #dae5ef }
+ td { max-width: none; border: 0; padding: 5px 0 }
+}
